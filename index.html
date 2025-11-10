@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>MAFIA - WhatsApp Contact & Channel</title>
+
+  <!-- Transformers Solid Font -->
+  <link href="https://fonts.cdnfonts.com/css/transformers" rel="stylesheet">
+
+  <!-- Font Awesome for icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <style>
+    :root{
+      --bg: #0c0c0c;
+      --panel: #0f0f10;
+      --glow-1: rgba(0, 255, 170, 0.85);
+      --glow-2: rgba(0, 200, 120, 0.55);
+      --white: #ffffff;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px;
+      background:linear-gradient(180deg,#050505 0%, #0d0d0d 100%);
+      font-family: 'Transformers', 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    .panel {
+      width:100%;
+      max-width:520px;
+      border-radius:18px;
+      position:relative;
+      padding:18px;
+      z-index:0;
+      overflow:visible;
+    }
+    .panel::before{
+      content:"";
+      position:absolute;
+      inset:-30%;
+      background:linear-gradient(45deg,#00ffe0,#00c851,#00bcd4,#7c4dff,#ff4081,#00ffe0);
+      filter:blur(30px);
+      opacity:0.58;
+      transform:rotate(0deg) scale(1.02);
+      animation:spin 7s linear infinite;
+      z-index:-2;
+    }
+    @keyframes spin{ from{transform:rotate(0deg) scale(1.02)} to{transform:rotate(360deg) scale(1.02)} }
+
+    .card {
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.3));
+      border-radius:14px;
+      padding:18px;
+      box-shadow:0 10px 40px rgba(0,0,0,0.6);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    .header{
+      display:flex;
+      gap:14px;
+      align-items:center;
+      margin-bottom:14px;
+    }
+    .avatar{
+      width:78px;
+      height:78px;
+      border-radius:50%;
+      overflow:hidden;
+      border:3px solid rgba(255,255,255,0.04);
+      box-shadow:0 8px 30px rgba(0,0,0,0.6), 0 0 14px rgba(0,255,200,0.08);
+      background:#0a0a0a;
+      flex-shrink:0;
+    }
+    .avatar img{ width:100%; height:100%; object-fit:cover; }
+
+    .titles{ color:var(--white); }
+    .titles .main{
+      font-size:26px;
+      font-weight:800;
+      letter-spacing:1px;
+      text-shadow:0 0 8px rgba(0,255,200,0.12);
+      margin-bottom:4px;
+    }
+    .titles .sub{
+      font-size:13px;
+      color:rgba(255,255,255,0.84);
+      text-transform:uppercase;
+      letter-spacing:1.4px;
+    }
+
+    .buttons {
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      margin-top:6px;
+    }
+
+    .wa-btn {
+      display:flex;
+      align-items:center;
+      gap:14px;
+      text-decoration:none;
+      padding:12px 14px;
+      border-radius:12px;
+      background:linear-gradient(180deg, rgba(0,0,0,0.18), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.04);
+      box-shadow:0 6px 26px rgba(0,0,0,0.55);
+      color:var(--white);
+      position:relative;
+      transition:transform .16s ease, box-shadow .16s ease;
+    }
+
+    .wa-btn .icon {
+      width:56px;
+      height:56px;
+      border-radius:10px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(180deg,var(--glow-1),var(--glow-2));
+      color:#012;
+      font-size:22px;
+      box-shadow:0 8px 30px rgba(0,255,170,0.18);
+      flex-shrink:0;
+    }
+
+    .wa-btn .txt { flex:1; text-align:left; }
+    .wa-btn .txt .title {
+      font-weight:800;
+      letter-spacing:0.6px;
+      font-size:16px;
+      margin-bottom:4px;
+    }
+    .wa-btn .txt .desc {
+      font-size:12px;
+      color:rgba(255,255,255,0.8);
+    }
+    .wa-btn .chev {
+      margin-left:8px;
+      color:rgba(255,255,255,0.9);
+      font-size:18px;
+    }
+
+    .wa-btn:hover{
+      transform:translateY(-6px);
+      box-shadow:0 20px 60px rgba(0,0,0,0.7), 0 0 40px rgba(0,255,140,0.06);
+    }
+
+    .wa-btn.contact .icon{
+      background:linear-gradient(180deg,#00ffd2,#00c17a);
+    }
+    .wa-btn.channel .icon{
+      background:linear-gradient(180deg,#55ffb8,#2cc26b);
+    }
+
+    @media (max-width:460px){
+      .avatar{width:60px;height:60px}
+      .titles .main{font-size:20px}
+      .wa-btn .icon{width:46px;height:46px;font-size:18px}
+      .wa-btn{padding:10px 12px}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="panel">
+    <div class="card">
+      <div class="header">
+        <div class="avatar"><img src="https://files.catbox.moe/kprqek" alt="Profile"></div>
+        <div class="titles">
+          <div class="main">MAFIA CONTACTS</div>
+          <div class="sub">Official WhatsApp access</div>
+        </div>
+      </div>
+
+      <div class="buttons">
+        <!-- Personal chat -->
+        <a class="wa-btn contact" href="https://wa.me/message/LHN552ZRG3UXM1" target="_blank" rel="noopener noreferrer">
+          <div class="icon"><i class="fab fa-whatsapp"></i></div>
+          <div class="txt">
+            <div class="title">MAFIA CONTACT</div>
+            <div class="desc">Chat directly • +92 334 8585489</div>
+          </div>
+          <div class="chev"><i class="fas fa-arrow-right"></i></div>
+        </a>
+
+        <!-- Channel link -->
+        <a class="wa-btn channel" href="https://whatsapp.com/channel/0029VavP4nX0G0XggHzhVg0R" target="_blank" rel="noopener noreferrer">
+          <div class="icon"><i class="fab fa-whatsapp"></i></div>
+          <div class="txt">
+            <div class="title">JOIN CHANNEL</div>
+            <div class="desc">Auto follow & open WhatsApp Channel</div>
+          </div>
+          <div class="chev"><i class="fas fa-arrow-right"></i></div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
